@@ -21,15 +21,15 @@ CONTAINER_MOUNT_FLAGS := ro,z
 CONTAINER_RUN := $(CONTAINER_RUNTIME) run $(CONTAINER_FLAGS)
 CONTAINER_PULL := $(CONTAINER_RUNTIME) pull -q
 
-EDITORCONFIG_CHECKER_VERSION ?= 4.0.2
+EDITORCONFIG_CHECKER_VERSION ?= 4.1.0
 EDITORCONFIG_CHECKER_IMAGE ?= docker.io/mstruebing/editorconfig-checker:$(EDITORCONFIG_CHECKER_VERSION)
 EDITORCONFIG_CHECKER := $(CONTAINER_RUN) -v=$(CURDIR):/check:$(CONTAINER_MOUNT_FLAGS) $(EDITORCONFIG_CHECKER_IMAGE)
 
-YAMLLINT_VERSION ?= 0.35.27
+YAMLLINT_VERSION ?= 0.35.31
 YAMLLINT_IMAGE ?= docker.io/pipelinecomponents/yamllint:$(YAMLLINT_VERSION)
 YAMLLINT := $(CONTAINER_RUN) -v=$(CURDIR):/code:$(CONTAINER_MOUNT_FLAGS) $(YAMLLINT_IMAGE) yamllint
 
-CHECKOV_VERSION ?= 3.4.3
+CHECKOV_VERSION ?= 3.4.15
 CHECKOV_IMAGE ?= docker.io/bridgecrew/checkov:$(CHECKOV_VERSION)
 CHECKOV := $(CONTAINER_RUN) -v=$(CURDIR):/tf:$(CONTAINER_MOUNT_FLAGS) -w=/tf $(CHECKOV_IMAGE)
 
@@ -37,7 +37,7 @@ IMAGEMAGICK_VERSION ?= 7.1.2-12
 IMAGEMAGICK_IMAGE ?= docker.io/dpokidov/imagemagick:$(IMAGEMAGICK_VERSION)
 IMAGEMAGICK := $(CONTAINER_RUN) -v=$(CURDIR):/imgs:z --entrypoint=magick $(IMAGEMAGICK_IMAGE)
 
-TRIVY_VERSION ?= 0.76.2
+TRIVY_VERSION ?= 0.77.0
 TRIVY_IMAGE ?= docker.io/aquasec/trivy:$(TRIVY_VERSION)
 TRIVY_VOLUME := trivy-cache
 TRIVY := $(CONTAINER_RUN) -v=$(CURDIR):/scan:$(CONTAINER_MOUNT_FLAGS) -w=/scan -v=$(TRIVY_VOLUME):/root/.cache/trivy $(TRIVY_IMAGE)
@@ -111,7 +111,7 @@ fmt/terraform:
 build: build/hugo build/compress
 
 build/hugo: node_modules
-	$(HUGO) --minify --cleanDestinationDir --panicOnWarning --templateMetrics --templateMetricsHints
+	$(HUGO) --panicOnWarning --templateMetrics --templateMetricsHints
 
 build/compress: build/hugo
 	$(NODE) scripts/precompress.mjs public
@@ -129,7 +129,7 @@ build/favicon:
 serve: serve/hugo
 
 serve/hugo: node_modules
-	$(HUGO) server -p $(PORT) --panicOnWarning
+	$(HUGO) server -p $(PORT)
 
 serve/container: build/container
 	$(CONTAINER_RUN) -p $(PORT):$(PORT) -e=PORT=$(PORT) $(IMAGE_WITH_TAG)

@@ -3,6 +3,8 @@ title: Marshall Ford
 locale: en-US
 enableRobotsTXT: true
 disableHugoGeneratorInject: true
+printPathWarnings: true
+printUnusedTemplates: true
 
 params:
   tagline: Platform Engineer  # second half of the hero headline and the title

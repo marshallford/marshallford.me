@@ -22,18 +22,13 @@ const pack = (source) =>
     },
   });
 
-async function* walk(dir) {
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) yield* walk(path);
-    else if (entry.isFile() && !entry.name.endsWith(".br")) yield path;
-  }
-}
-
 const root = process.argv[2] ?? "public";
 const results = [];
 
-for await (const path of walk(root)) {
+for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile() || entry.name.endsWith(".br")) continue;
+
+  const path = join(entry.parentPath, entry.name);
   const source = await readFile(path);
   if (source.length < MINIMUM_BYTES) continue;
   if ((await probe(source)).length > source.length * PROBE_RATIO) continue;

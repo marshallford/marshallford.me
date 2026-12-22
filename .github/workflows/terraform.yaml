@@ -62,13 +62,13 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7.0.1
     - name: Configure AWS credentials for terraform state
-      uses: aws-actions/configure-aws-credentials@v6.3.0
+      uses: aws-actions/configure-aws-credentials@v6.3.2
       with:
         role-to-assume: arn:aws:iam::626319225102:role/pipeline-terraform-state
         aws-region: us-east-1
         aws-profile: terraform-state
     - name: Configure AWS credentials for marshallford.me
-      uses: aws-actions/configure-aws-credentials@v6.3.0
+      uses: aws-actions/configure-aws-credentials@v6.3.2
       with:
         role-to-assume: arn:aws:iam::438616359965:role/pipeline-marshallford-me-iac
         aws-region: us-east-1
