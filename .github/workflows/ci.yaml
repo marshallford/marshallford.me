@@ -23,7 +23,7 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh extension install github/gh-actions-lock --pin v0.4.1
+        gh extension install github/gh-actions-lock --pin v0.5.1
         gh actions-lock --verify
     - name: Read Terraform version
       id: terraform-version
@@ -36,7 +36,7 @@ jobs:
         terraform_version: ${{ steps.terraform-version.outputs.version }}
         terraform_wrapper: false
     - name: Setup node
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version-file: .nvmrc
         cache: npm

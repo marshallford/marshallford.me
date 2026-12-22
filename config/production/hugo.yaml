@@ -1,0 +1,6 @@
+minify:
+  minifyOutput: true
+
+build:
+  cleanDestinationDir:
+    enable: true

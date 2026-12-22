@@ -1,8 +1,35 @@
 x-caddy: &caddy
   paths:
   - usr/bin/caddy
-  statement: go-jose v4.1.5 in the caddy 2.11.8 binary; waiting on an upstream release
-  expired_at: 2026-12-31
+  statement: Go 1.27.3, x/net v0.60.0 and compress v1.20.1 in the caddy 2.11.9 binary; waiting on an upstream release
+  expired_at: 2027-01-31
+x-alpine: &alpine
+  statement: busybox and openssl packages in the caddy 2.11.9 image; waiting on an upstream rebuild
+  expired_at: 2027-01-31
 vulnerabilities:
 - <<: *caddy
-  id: CVE-2026-116587
+  id: CVE-2026-97044
+- <<: *caddy
+  id: CVE-2026-97047
+- <<: *caddy
+  id: CVE-2026-97048
+- <<: *caddy
+  id: CVE-2026-97049
+- <<: *caddy
+  id: CVE-2026-97053
+- <<: *caddy
+  id: CVE-2026-78661
+- <<: *caddy
+  id: CVE-2026-116591
+- <<: *caddy
+  id: CVE-2026-97050
+- <<: *alpine
+  id: CVE-2026-140044
+- <<: *alpine
+  id: CVE-2026-107494
+- <<: *alpine
+  id: CVE-2026-124709
+- <<: *alpine
+  id: CVE-2026-124747
+- <<: *alpine
+  id: CVE-2026-38754
