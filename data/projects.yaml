@@ -63,7 +63,7 @@
     link: https://github.com/marshallford/marshallford.me
     icon: git-alt
   body: >-
-    This very website. Rendered with Hugo and styled with Tailwind CSS. Pages are precompressed with
-    Brotli and served by Caddy from a reproducible, signed container image with an SBOM. Deployed to
-    GCP Cloud Run with Terraform. CI/CD with GitHub Actions includes Lighthouse audits and security
-    scans.
+    This very website. Rendered with Hugo and styled with Tailwind CSS. Pages are precompressed at
+    build time and served by Caddy from a reproducible, signed container image with an SBOM.
+    Deployed to GCP Cloud Run with Terraform. CI/CD with GitHub Actions includes Lighthouse audits
+    and security scans.
